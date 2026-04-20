@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Install Extras">
+<title>Jartrek Install Extras</title>
+<style>
+:root { --accent: #0d2f6e; --accent-light: #1a4a9e; --accent-bg: #e8eef8; --bg: #f2f4f8; --card: #ffffff; --border: rgba(0,0,0,0.12); --text: #1a1a1a; --muted: #6b7280; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111827; --card: #1f2937; --border: rgba(255,255,255,0.12); --text: #f3f4f6; --muted: #9ca3af; --accent-bg: #1e3a5f; }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); padding-bottom: 2rem; }
+.wrap { padding: 1rem; max-width: 520px; margin: 0 auto; }
+.hdr { background: var(--accent); color: #fff; border-radius: 14px; padding: 1.1rem 1.25rem; margin-bottom: 1.25rem; }
+.hdr h1 { font-size: 20px; font-weight: 600; letter-spacing: 0.01em; }
+.hdr p { font-size: 13px; opacity: 0.7; margin-top: 3px; }
+.card { background: var(--card); border: 0.5px solid var(--border); border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.sec-title { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.85rem; }
+label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 5px; }
+input[type=text], input[type=date], input[type=number] {
+  width: 100%; border: 1px solid var(--border); border-radius: 9px;
+  padding: 10px 12px; font-size: 16px; color: var(--text);
+  background: var(--card); -webkit-appearance: none;
+}
+input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(13,47,110,0.15); }
+.field { margin-bottom: 12px; }
+.eq-card { border: 0.5px solid var(--border); border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.75rem; background: var(--bg); }
+.eq-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 10px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.badge { font-size: 10px; background: var(--accent-bg); color: var(--accent); border-radius: 5px; padding: 2px 7px; font-weight: 500; }
+.qty-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.qty-row label { margin: 0; white-space: nowrap; font-size: 13px; }
+.qty-row input { width: 75px; }
+.serial-list { }
+.serial-row { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; }
+.serial-row input { flex: 1; font-size: 15px; }
+.del-btn { width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--muted); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; }
+.add-btn { font-size: 13px; color: var(--accent); background: var(--accent-bg); border: none; border-radius: 7px; padding: 6px 12px; cursor: pointer; font-weight: 500; margin-top: 4px; -webkit-tap-highlight-color: transparent; }
+.remove-btn { position: absolute; top: 10px; right: 10px; border: none; background: transparent; color: var(--muted); font-size: 22px; cursor: pointer; line-height: 1; padding: 0; }
+.submit { width: 100%; background: var(--accent); color: #fff; border: none; border-radius: 12px; padding: 15px; font-size: 17px; font-weight: 600; cursor: pointer; margin-top: 0.5rem; -webkit-tap-highlight-color: transparent; letter-spacing: 0.01em; }
+.submit:active { background: var(--accent-light); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <h1>Jartrek Install Extras</h1>
+    <p>Equipment installation form</p>
+  </div>
+
+  <!-- Job Info -->
+  <div class="card">
+    <div class="sec-title">Job Info</div>
+    <div class="field">
+      <label>Club Name</label>
+      <input type="text" id="clubName" placeholder="Enter club name" autocomplete="off">
+    </div>
+    <div class="field">
+      <label>Date</label>
+      <input type="date" id="jobDate">
+    </div>
+  </div>
+
+  <!-- Equipment -->
+  <div class="card">
+    <div class="sec-title">Equipment</div>
+
+    <!-- PC-CASH TRAY (no serial) -->
+    <div class="eq-card">
+      <div class="eq-name">PC-CASH TRAY <span class="badge">no serial</span></div>
+      <div class="qty-row">
+        <label>Qty</label>
+        <input type="number" min="0" value="0" id="qty_cashtray" inputmode="numeric">
+      </div>
+    </div>
+
+    <!-- Serialized items -->
+    <div class="eq-card" id="eq_barscanner">
+      <div class="eq-name">PC-BAR SCANNER <span class="badge">serialized</span></div>
+      <div class="qty-row">
+        <label>Qty</label>
+        <input type="number" min="0" value="0" class="eq-qty" inputmode="numeric" oninput="syncSerials('barscanner',this.value)">
+      </div>
+      <div class="serial-list" id="serials_barscanner"></div>
+    </div>
+
+    <div class="eq-card" id="eq_battbackup">
+      <div class="eq-name">PC-BATT BACKUP <span class="badge">serialized</span></div>
+      <div class="qty-row">
+        <label>Qty</label>
+        <input type="number" min="0" value="0" class="eq-qty" inputmode="numeric" oninput="syncSerials('battbackup',this.value)">
+      </div>
+      <div class="serial-list" id="serials_battbackup"></div>
+    </div>
+
+    <div class="eq-card" id="eq_network8">
+      <div class="eq-name">PC-NETWORK8 <span class="badge">serialized</span></div>
+      <div class="qty-row">
+        <label>Qty</label>
+        <input type="number" min="0" value="0" class="eq-qty" inputmode="numeric" oninput="syncSerials('network8',this.value)">
+      </div>
+      <div class="serial-list" id="serials_network8"></div>
+    </div>
+
+    <div class="eq-card" id="eq_hdmikvm">
+      <div class="eq-name">PC-HDMIKVM <span class="badge">serialized</span></div>
+      <div class="qty-row">
+        <label>Qty</label>
+        <input type="number" min="0" value="0" class="eq-qty" inputmode="numeric" oninput="syncSerials('hdmikvm',this.value)">
+      </div>
+      <div class="serial-list" id="serials_hdmikvm"></div>
+    </div>
+
+    <div class="eq-card" id="eq_kvmswitch">
+      <div class="eq-name">PC-KVM SWITCH <span class="badge">serialized</span></div>
+      <div class="qty-row">
+        <label>Qty</label>
+        <input type="number" min="0" value="0" class="eq-qty" inputmode="numeric" oninput="syncSerials('kvmswitch',this.value)">
+      </div>
+      <div class="serial-list" id="serials_kvmswitch"></div>
+    </div>
+  </div>
+
+  <!-- Other Equipment -->
+  <div class="card">
+    <div class="sec-title">Other Equipment</div>
+    <div id="otherList"></div>
+    <button class="add-btn" onclick="addOther()">+ Add item</button>
+  </div>
+
+  <button class="submit" onclick="sendEmail()">&#9993; Send to Support</button>
+</div>
+
+<script>
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('jobDate').value = today;
+
+function syncSerials(id, val) {
+  const n = Math.max(0, parseInt(val) || 0);
+  const list = document.getElementById('serials_' + id);
+  const current = list.querySelectorAll('.serial-row').length;
+  if (n > current) {
+    for (let i = current; i < n; i++) {
+      const row = document.createElement('div');
+      row.className = 'serial-row';
+      row.innerHTML = '<input type="text" placeholder="Serial #' + (i+1) + '" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">';
+      list.appendChild(row);
+    }
+  } else {
+    const rows = list.querySelectorAll('.serial-row');
+    for (let i = current - 1; i >= n; i--) rows[i].remove();
+  }
+}
+
+function addOther() {
+  const ol = document.getElementById('otherList');
+  const div = document.createElement('div');
+  div.className = 'eq-card';
+  div.style.cssText = 'position:relative;padding-right:2.5rem;';
+  div.innerHTML = `
+    <button class="remove-btn" onclick="this.closest('.eq-card').remove()">×</button>
+    <div style="margin-bottom:8px;">
+      <label>Item name</label>
+      <input type="text" placeholder="Equipment description" autocomplete="off">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div><label>Qty</label><input type="number" min="0" value="0" inputmode="numeric"></div>
+      <div><label>Serial # (optional)</label><input type="text" placeholder="Serial #" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false"></div>
+    </div>`;
+  ol.appendChild(div);
+}
+
+function sendEmail() {
+  const club = document.getElementById('clubName').value.trim() || '(not entered)';
+  const date = document.getElementById('jobDate').value || today;
+
+  let body = 'Club Name: ' + club + '\n';
+  body += 'Date: ' + date + '\n\n';
+  body += 'EQUIPMENT INSTALLED\n';
+  body += '-------------------\n';
+
+  const cashQty = document.getElementById('qty_cashtray').value || '0';
+  if (parseInt(cashQty) > 0) {
+    body += 'PC-CASH TRAY\n';
+    body += '  Qty: ' + cashQty + '\n\n';
+  }
+
+  const items = [
+    { id: 'barscanner', label: 'PC-BAR SCANNER' },
+    { id: 'battbackup', label: 'PC-BATT BACKUP' },
+    { id: 'network8',   label: 'PC-NETWORK8' },
+    { id: 'hdmikvm',    label: 'PC-HDMIKVM' },
+    { id: 'kvmswitch',  label: 'PC-KVM SWITCH' },
+  ];
+
+  let anyItems = parseInt(cashQty) > 0;
+
+  items.forEach(item => {
+    const card = document.getElementById('eq_' + item.id);
+    const qty = parseInt(card.querySelector('.eq-qty').value) || 0;
+    if (qty === 0) return;
+    anyItems = true;
+    body += item.label + '\n';
+    body += '  Qty: ' + qty + '\n';
+    const serials = card.querySelectorAll('.serial-row input');
+    serials.forEach((s, i) => {
+      body += '  Serial ' + (i + 1) + ': ' + (s.value.trim() || '(not entered)') + '\n';
+    });
+    body += '\n';
+  });
+
+  const others = document.getElementById('otherList').querySelectorAll('.eq-card');
+  if (others.length > 0) {
+    body += 'OTHER EQUIPMENT\n';
+    body += '---------------\n';
+    others.forEach((o, i) => {
+      const inputs = o.querySelectorAll('input');
+      const name = inputs[0] ? inputs[0].value.trim() || '(unnamed)' : '(unnamed)';
+      const qty  = inputs[1] ? inputs[1].value || '0' : '0';
+      const ser  = inputs[2] ? inputs[2].value.trim() : '';
+      body += (i + 1) + '. ' + name + '\n';
+      body += '   Qty: ' + qty + '\n';
+      if (ser) body += '   Serial: ' + ser + '\n';
+      body += '\n';
+      anyItems = true;
+    });
+  }
+
+  if (!anyItems) {
+    body += '(No equipment entered)\n';
+  }
+
+  body += '\n--';
+
+  const subject = club + ' --EXTRAS--';
+  window.location.href = 'mailto:support@jartrek.net?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+</script>
+</body>
+</html>
